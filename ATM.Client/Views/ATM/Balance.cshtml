@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Check Balance";
+}
+
+<h2>Check Balance</h2>
+
+<form asp-action="Balance" method="get" class="form-inline">
+    <div class="mb-3">
+        <label for="accountNumber" class="form-label">Account Number</label>
+        <input type="text" id="accountNumber" name="accountNumber" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Get Balance</button>
+</form>
+
+@if (ViewBag.Balance != null)
+{
+    <div class="alert alert-success mt-3">
+        Balance for account <strong>@ViewBag.AccountNumber</strong> is <strong>@ViewBag.Balance</strong>
+    </div>
+}

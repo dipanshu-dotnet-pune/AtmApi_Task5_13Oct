@@ -1,0 +1,139 @@
+﻿@using ATM.Client.Models
+
+@{
+    ViewData["Title"] = "ATM Operations";
+}
+
+<h2>ATM Operations</h2>
+
+<div class="row">
+
+    <!-- Deposit -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                Deposit Money
+            </div>
+            <div class="card-body">
+                <form asp-action="Deposit" method="post">
+                    <div class="mb-3">
+                        <label for="depositAccount" class="form-label">Account Number</label>
+                        <input type="text" id="depositAccount" name="accountNumber" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="depositAmount" class="form-label">Amount</label>
+                        <input type="number" id="depositAmount" name="amount" min="1" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-success">Deposit</button>
+                </form>
+
+                @if (ViewBag.DepositMessage != null)
+                {
+                    <div class="alert alert-info mt-3">@ViewBag.DepositMessage</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                Withdraw Money
+            </div>
+            <div class="card-body">
+                <form asp-action="Withdraw" method="post">
+                    <div class="mb-3">
+                        <label for="withdrawAccount" class="form-label">Account Number</label>
+                        <input type="text" id="withdrawAccount" name="accountNumber" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="withdrawAmount" class="form-label">Amount</label>
+                        <input type="number" id="withdrawAmount" name="amount" min="1" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-danger">Withdraw</button>
+                </form>
+
+                @if (ViewBag.WithdrawMessage != null)
+                {
+                    <div class="alert alert-info mt-3">@ViewBag.WithdrawMessage</div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <!-- Check Balance -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                Check Balance
+            </div>
+            <div class="card-body">
+                <form asp-action="Balance" method="get">
+                    <div class="mb-3">
+                        <label for="balanceAccount" class="form-label">Account Number</label>
+                        <input type="text" id="balanceAccount" name="accountNumber" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Get Balance</button>
+                </form>
+
+                @if (ViewBag.BalanceMessage != null)
+                {
+                    <div class="alert alert-success mt-3">@ViewBag.BalanceMessage</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Mini Statement -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                Mini Statement
+            </div>
+            <div class="card-body">
+                <form asp-action="MiniStatement" method="get">
+                    <div class="mb-3">
+                        <label for="miniStatementAccount" class="form-label">Account Number</label>
+                        <input type="text" id="miniStatementAccount" name="accountNumber" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-info">Get Statement</button>
+                </form>
+
+                @if (ViewBag.MiniStatement != null)
+                {
+                    <h5 class="mt-4">Last Transactions:</h5>
+                    <table class="table table-striped mt-2">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tx in (IEnumerable<ATM.Client.Models.Transaction>)ViewBag.MiniStatement)
+                            {
+                                <tr>
+                                    <td>@tx.TransactionId</td>
+                                    <td>@tx.TransactionType</td>
+                                    <td>@tx.Amount</td>
+                                    <td>@tx.TransactionDate.ToString("g")</td>
+                                    <td>@tx.Description</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+

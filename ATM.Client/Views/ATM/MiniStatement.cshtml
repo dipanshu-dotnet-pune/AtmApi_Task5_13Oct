@@ -1,0 +1,46 @@
+﻿@model IEnumerable<ATM.Client.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Mini Statement";
+}
+
+<h2>Mini Statement</h2>
+
+<form asp-action="MiniStatement" method="get" class="form-inline">
+    <div class="mb-3">
+        <label for="accountNumber" class="form-label">Account Number</label>
+        <input type="text" id="accountNumber" name="accountNumber" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Get Mini Statement</button>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tx in Model)
+            {
+                <tr>
+                    <td>@tx.TransactionId</td>
+                    <td>@tx.TransactionType</td>
+                    <td>@tx.Amount</td>
+                    <td>@tx.TransactionDate.ToString("g")</td>
+                    <td>@tx.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model != null)
+{
+    <div class="alert alert-warning mt-3">No transactions found.</div>
+}
